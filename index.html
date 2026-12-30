@@ -450,6 +450,22 @@
           <p id="adm-img-status" class="text-[10.5px] font-semibold text-warmMuted dark:text-stone-400">Menggunakan ilustrasi bawaan.</p>
         </div>
 
+        <!-- Upload & Reset Custom Lantern Image -->
+        <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
+          <p class="text-xs font-extrabold">🏮 Gambar Lentera Kustom (PNG Transparan)</p>
+          <p class="text-[11px] text-warmMuted dark:text-stone-300">Unggah gambar lenteramu sendiri untuk menggantikan ikon fanus gantung & ikon amalan lentera.</p>
+          <div class="flex gap-2">
+            <label class="flex-1 py-2 rounded-xl bg-warmGold text-white text-xs font-bold text-center cursor-pointer hover:opacity-90 transition">
+              Unggah Gambar Lentera
+              <input id="adm-lantern-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="adm-lantern-reset" type="button" class="px-3 py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder dark:border-nightBorder text-xs font-bold">
+              Reset
+            </button>
+          </div>
+          <p id="adm-lantern-status" class="text-[10.5px] font-semibold text-warmMuted dark:text-stone-400">Menggunakan SVG fanus bawaan.</p>
+        </div>
+
         <!-- QRIS Config -->
         <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
           <div class="flex items-center justify-between">
@@ -626,6 +642,7 @@
           activeSlot: 'subuh',
           moodOverride: 'auto',
           customVillageImage: '',
+          customLanternImage: '',
           icsPreset: 'warm',
           qris: {
             show: true,
@@ -668,6 +685,9 @@
       }
 
       function getIconSvg(name) {
+        if (name === 'lantern' && state.customLanternImage) {
+          return `<img src="${state.customLanternImage}" alt="Lentera" class="w-8 h-8 object-contain" />`;
+        }
         const icons = {
           bowl: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M6 16h20a9 9 0 0 1-18 0Z" fill="#d9e4ea" stroke="#5b6d78" stroke-width="1.6"/><circle cx="13" cy="14" r="2.2" fill="#6f4124"/><circle cx="18" cy="13.5" r="2.4" fill="#8b522e"/><circle cx="16" cy="11.5" r="2" fill="#5e361e"/></svg>`,
           rug: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="16" height="20" rx="2" fill="#b34a3c" stroke="#5c2820" stroke-width="1.4"/><rect x="11" y="9" width="10" height="14" rx="1" fill="#d98b5f"/><path d="M16 11l3.5 4.5v5.5h-7v-5.5L16 11Z" fill="#fdf6e3"/></svg>`,
@@ -806,7 +826,15 @@
           const strokeColor = isRest ? '#0369a1' : (isLit ? '#92400e' : '#7a5f46');
           const capColor = isRest ? '#0284c7' : (isLit ? '#3f6d52' : '#6e5844');
 
-          badge.innerHTML = `
+          if (state.customLanternImage) {
+            badge.innerHTML = `
+              <div class="relative flex flex-col items-center">
+                <div class="w-[1.5px] h-2 bg-amber-900/70"></div>
+                <img src="${state.customLanternImage}" alt="H-${i}" class="w-9 h-9 object-contain transition-all duration-300 ${isLit ? 'brightness-110 saturate-125' : (isRest ? 'hue-rotate-180 brightness-105 opacity-90' : 'grayscale opacity-55')}" />
+                <span class="mt-0.5 px-1.5 py-[1px] rounded-full text-[8px] font-extrabold leading-tight bg-parchmentCard/90 dark:bg-nightCard/90 border border-parchmentBorder/80 dark:border-nightBorder text-warmBrown dark:text-nightGold">H-${i}</span>
+              </div>`;
+          } else {
+            badge.innerHTML = `
             <svg class="w-8 h-12 drop-shadow-sm" viewBox="0 0 32 48" fill="none">
               <!-- Tali gantung -->
               <line x1="16" y1="0" x2="16" y2="10" stroke="#78350f" stroke-width="1.3" opacity="0.8"/>
@@ -826,6 +854,7 @@
               <path d="M16 35.2V39.5" stroke="${strokeColor}" stroke-width="1.2" stroke-linecap="round"/>
               <circle cx="16" cy="40.5" r="1.5" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="0.9"/>
             </svg>`;
+          }
           strip.appendChild(badge);
         }
 
@@ -1133,6 +1162,10 @@
         if (imgStatus) {
           imgStatus.textContent = state.customVillageImage ? 'Gambar kustom aktif di perangkat ini.' : 'Menggunakan ilustrasi bawaan.';
         }
+        const lanternStatus = document.getElementById('adm-lantern-status');
+        if (lanternStatus) {
+          lanternStatus.textContent = state.customLanternImage ? 'Gambar lentera kustom aktif.' : 'Menggunakan SVG fanus bawaan.';
+        }
         const img = document.getElementById('qris-img-preview');
         const ph = document.getElementById('qris-placeholder');
         if (state.qris.url) { img.src = state.qris.url; img.classList.remove('hidden'); ph.classList.add('hidden'); }
@@ -1253,6 +1286,28 @@
         renderSettings();
         toast('Gambar dikembalikan ke bawaan.');
       });
+
+      document.getElementById('adm-lantern-upload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.customLanternImage = reader.result;
+          saveState();
+          renderHome();
+          renderSettings();
+          toast('Gambar lentera kustom diterapkan 🏮');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('adm-lantern-reset').addEventListener('click', () => {
+        state.customLanternImage = '';
+        saveState();
+        renderHome();
+        renderSettings();
+        toast('Lentera dikembalikan ke SVG bawaan.');
+      });
       document.getElementById('adm-save-qris').addEventListener('click', () => {
         state.qris.show = document.getElementById('adm-qris-show').checked;
         state.qris.owner = document.getElementById('adm-qris-owner').value.trim();
@@ -1279,6 +1334,7 @@
       document.getElementById('adm-copy-default-btn').addEventListener('click', () => {
         const payload = {
           customVillageImage: state.customVillageImage || '',
+          customLanternImage: state.customLanternImage || '',
           qris: state.qris,
           activities: state.activities
         };
