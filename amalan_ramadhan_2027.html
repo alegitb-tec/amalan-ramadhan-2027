@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amalan Ramadhan 2027 — Kampung Ramadhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Nunito', 'sans-serif'],
+            cozy: ['Nunito', 'Plus Jakarta Sans', 'sans-serif']
+          },
+          colors: {
+            parchment: '#fdf6e3',
+            parchmentCard: '#fffbf0',
+            parchmentSoft: '#f5e8c8',
+            parchmentBorder: '#e2cba0',
+            warmBrown: '#4a2e19',
+            warmMuted: '#7a5f46',
+            warmGold: '#d8962e',
+            sage: '#3f6d52',
+            sageDark: '#2f543e',
+            nightBg: '#181a2f',
+            nightCard: '#232744',
+            nightSoft: '#2c3154',
+            nightBorder: '#3b426b',
+            nightGold: '#f4c55b',
+            nightText: '#f4ebd9'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Plus Jakarta Sans', 'Nunito', sans-serif; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Soft glow & animations for cozy village */
+    @keyframes lanternGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(244, 197, 91, 0.55)); }
+      50% { filter: drop-shadow(0 0 11px rgba(244, 197, 91, 0.95)); }
+    }
+    .lantern-lit { animation: lanternGlow 2.8s ease-in-out infinite; }
+
+    @keyframes windowPulse {
+      0%, 100% { opacity: 0.92; filter: drop-shadow(0 0 3px rgba(244, 197, 91, 0.5)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 9px rgba(255, 224, 130, 0.95)); }
+    }
+    .window-pulse { animation: windowPulse 2.2s ease-in-out infinite; }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    .float-soft { animation: softFloat 3.4s ease-in-out infinite; }
+
+    @keyframes softPop {
+      0% { transform: scale(0.96); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .soft-pop { animation: softPop 0.22s ease-out; }
+  </style>
+</head>
+<body class="bg-[#eee2c8] dark:bg-[#101222] text-warmBrown dark:text-nightText min-h-screen flex justify-center sm:py-5 transition-colors duration-300">
+  <!-- Mobile-first phone container -->
+  <div id="app" class="w-full max-w-[430px] min-h-screen sm:min-h-[820px] bg-parchment dark:bg-nightBg relative flex flex-col sm:rounded-[34px] shadow-[0_20px_50px_rgba(74,46,25,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-parchmentBorder/70 dark:border-nightBorder overflow-hidden pb-24">
+
+    <!-- Decorative Hanging Crescent & Lantern Corners -->
+    <div class="pointer-events-none select-none flex justify-between px-4 -mb-6 relative z-10 opacity-85">
+      <svg class="w-16 h-12" viewBox="0 0 80 56" fill="none">
+        <path d="M18 0v18" stroke="#c79e55" stroke-width="1.5"/>
+        <circle cx="18" cy="22" r="5" fill="#f4c55b" opacity="0.85"/>
+        <path d="M46 0v10" stroke="#c79e55" stroke-width="1.2"/>
+        <path d="M46 10 a8 8 0 1 0 7 12 a6.5 6.5 0 1 1 -7 -12z" fill="#f4c55b" opacity="0.9"/>
+      </svg>
+      <svg class="w-16 h-12" viewBox="0 0 80 56" fill="none">
+        <path d="M62 0v18" stroke="#c79e55" stroke-width="1.5"/>
+        <circle cx="62" cy="22" r="5" fill="#f4c55b" opacity="0.85"/>
+        <path d="M34 0v10" stroke="#c79e55" stroke-width="1.2"/>
+        <circle cx="34" cy="14" r="3.5" fill="#e8b85a" opacity="0.8"/>
+      </svg>
+    </div>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="px-4 pt-5 pb-3 flex items-center justify-between gap-2 relative z-20">
+      <div class="min-w-0">
+        <h1 class="font-cozy text-lg font-extrabold text-warmBrown dark:text-nightText leading-tight truncate">Amalan Ramadhan 2027</h1>
+        <p id="header-sub" class="text-[11px] font-semibold text-warmMuted dark:text-stone-300">Hari ke-1 • Ritme Santai</p>
+      </div>
+      <button id="uzur-toggle-btn" type="button" aria-pressed="false" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border transition flex-shrink-0 shadow-sm bg-parchmentCard dark:bg-nightCard border-parchmentBorder dark:border-nightBorder text-warmBrown dark:text-nightText">
+        <span>🌙</span><span id="uzur-label">Uzur / Istirahat</span>
+      </button>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 px-4 space-y-4">
+      <!-- TAB 1: BERANDA -->
+      <section id="tab-home" class="tab-view space-y-4">
+        <!-- Greeting Card -->
+        <div class="p-3.5 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm flex items-center gap-3">
+          <div id="avatar-box" class="w-11 h-11 rounded-2xl bg-parchmentSoft dark:bg-nightSoft flex items-center justify-center text-2xl flex-shrink-0">🧔</div>
+          <div class="min-w-0 flex-1">
+            <h2 id="greeting-title" class="font-cozy text-[15px] font-extrabold text-warmBrown dark:text-nightText truncate">Ahlan, Ahmad! ✨</h2>
+            <p id="greeting-subtitle" class="text-[11px] font-medium text-warmMuted dark:text-stone-300 truncate">Mari melangkah pelan hari ini • Ritme: Santai ☕</p>
+          </div>
+        </div>
+
+        <!-- Section Kampung Ramadhan -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <h3 class="font-cozy text-sm font-extrabold text-warmBrown dark:text-nightText">Kampung Ramadhan</h3>
+            <span id="day-pill-home" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-parchmentSoft dark:bg-nightSoft text-warmBrown dark:text-nightGold border border-parchmentBorder/70 dark:border-nightBorder">Hari ke-1</span>
+          </div>
+
+          <!-- Cozy 16:9 Diorama Frame with Image Slot + Automatic Time Overlay -->
+          <div class="relative rounded-3xl overflow-hidden border border-parchmentBorder dark:border-nightBorder shadow-md bg-parchmentSoft dark:bg-nightCard">
+            <div id="diorama-wrap" class="w-full aspect-video relative select-none overflow-hidden">
+              <!-- Default fallback SVG village (replaced visually when custom image is loaded) -->
+              <div id="diorama-fallback" class="absolute inset-0 w-full h-full"></div>
+              <!-- Custom / Uploaded village image slot -->
+              <img id="diorama-img" alt="Kampung Ramadhan" class="absolute inset-0 w-full h-full object-cover hidden transition-all duration-700" />
+              <!-- Atmospheric mood overlay (changes automatically with device hour or manual override) -->
+              <div id="diorama-overlay" class="absolute inset-0 pointer-events-none transition-all duration-700"></div>
+              <!-- Subtle floating sparkles/fireflies shown during Malam Lentera -->
+              <div id="diorama-sparkles" class="absolute inset-0 pointer-events-none hidden">
+                <span class="sparkle-dot" style="left:14%;top:62%;animation-delay:0s;"></span>
+                <span class="sparkle-dot" style="left:28%;top:48%;animation-delay:0.8s;"></span>
+                <span class="sparkle-dot" style="left:52%;top:56%;animation-delay:1.5s;"></span>
+                <span class="sparkle-dot" style="left:71%;top:42%;animation-delay:0.4s;"></span>
+                <span class="sparkle-dot" style="left:84%;top:64%;animation-delay:1.1s;"></span>
+              </div>
+              <!-- Hanging Lantern Progress Strip (Hari 1–5) -->
+              <div id="lantern-strip" class="absolute top-0 inset-x-0 flex justify-around items-start px-3 pt-1.5 pointer-events-none z-10"></div>
+            </div>
+
+            <!-- Overlay Speech Bubbles at bottom of diorama -->
+            <div class="absolute inset-x-2.5 bottom-2.5 flex items-end justify-between gap-2 pointer-events-none z-10">
+              <div class="flex items-center gap-1.5 bg-parchmentCard/95 dark:bg-nightCard/95 border border-parchmentBorder dark:border-nightBorder rounded-2xl px-2.5 py-1.5 shadow-sm max-w-[70%]">
+                <span id="mascot-icon" class="text-base leading-none flex-shrink-0">🏮</span>
+                <p id="diorama-bubble-text" class="text-[10.5px] font-bold leading-snug text-warmBrown dark:text-nightText">
+                  2 amalan menyala hari ini! Pelan-pelan asal istiqamah ya~ ❤️
+                </p>
+              </div>
+              <span id="mood-badge" class="text-[9.5px] font-bold text-white bg-black/40 backdrop-blur-sm px-2 py-1 rounded-full leading-tight flex-shrink-0">
+                🌇 Ngabuburit
+              </span>
+            </div>
+          </div>
+
+          <!-- Compact Atmosphere Override Pills (Auto, Subuh, Pagi, Ngabuburit, Malam) -->
+          <div id="mood-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        </div>
+
+        <!-- Time Pills Bar (Horizontal Scrollable) -->
+        <div id="time-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+
+        <!-- Langkah Kecil Hari Ini -->
+        <div class="space-y-2.5">
+          <div class="px-0.5">
+            <h3 class="font-cozy text-[15px] font-extrabold text-warmBrown dark:text-nightText flex items-center gap-1.5">
+              <span>🌷</span> Langkah Kecil Hari Ini
+            </h3>
+            <p class="text-[11px] font-medium text-warmMuted dark:text-stone-300">Pilih sebisanya, tak perlu terburu-buru~</p>
+          </div>
+          <div id="checklist-container" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tombol Napas Card -->
+        <button id="breath-card-btn" type="button" class="w-full p-3.5 rounded-2xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm flex items-center justify-between gap-3 text-left hover:border-warmGold dark:hover:border-nightGold transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-parchmentSoft dark:bg-nightSoft flex items-center justify-center text-lg flex-shrink-0">🌱</div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-warmBrown dark:text-nightText">Lagi capek atau kurang fit?</p>
+              <p class="text-[11px] text-warmMuted dark:text-stone-300 truncate">Istirahat dulu & sesuaikan porsi yuk</p>
+            </div>
+          </div>
+          <span class="text-rose-400 text-base flex-shrink-0">❤️</span>
+        </button>
+      </section>
+
+      <!-- TAB 2: RENCANA (30 HARI + .ICS GENERATOR) -->
+      <section id="tab-plan" class="tab-view space-y-4 hidden">
+        <div class="p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">Rencana 30 Hari</h2>
+              <p class="text-[11px] text-warmMuted dark:text-stone-300">Atur pilihan amalan per hari dengan santai.</p>
+            </div>
+            <span id="plan-day-badge" class="px-3 py-1 rounded-full bg-sage/10 dark:bg-nightGold/15 text-sage dark:text-nightGold text-xs font-bold">Hari ke-1</span>
+          </div>
+
+          <div class="space-y-1">
+            <label for="plan-start-date" class="block text-[11px] font-bold text-warmMuted dark:text-stone-300">Estimasi Awal Ramadhan 2027</label>
+            <input id="plan-start-date" type="date" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs font-semibold" />
+            <p id="plan-date-label" class="text-[11px] font-semibold text-sage dark:text-nightGold"></p>
+          </div>
+
+          <div id="plan-day-grid" class="grid grid-cols-6 gap-1.5 py-1"></div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="plan-select-all" type="button" class="py-2 rounded-xl bg-sage text-white text-[11px] font-bold hover:bg-sageDark transition">Pilih Semua</button>
+            <button id="plan-inti-only" type="button" class="py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-warmBrown dark:text-nightText text-[11px] font-bold">Inti Saja</button>
+            <button id="plan-copy-btn" type="button" class="py-2 rounded-xl bg-warmGold/20 dark:bg-nightGold/20 text-[#7A5012] dark:text-nightGold text-[11px] font-bold">Salin Hari</button>
+          </div>
+        </div>
+
+        <!-- Simpan ke Kalender HP (.ics) -->
+        <div class="p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm space-y-3">
+          <div>
+            <h3 class="font-cozy text-sm font-extrabold text-warmBrown dark:text-nightText">📅 Simpan ke Kalender HP (.ics)</h3>
+            <p class="text-[11px] text-warmMuted dark:text-stone-300">Tetap berbunyi di layar kunci walau web ditutup.</p>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold text-warmBrown dark:text-nightText">Preset Gaya Pesan:</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-preset="warm" class="ics-preset-btn py-2 px-2 rounded-xl border text-[11px] font-bold transition">Hangat & Variatif</button>
+              <button type="button" data-preset="dalil" class="ics-preset-btn py-2 px-2 rounded-xl border text-[11px] font-bold transition">Fokus Dalil Ringkas</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button id="export-ics-all-btn" type="button" class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-bold hover:bg-sageDark transition">
+              📥 Unduh Jadwal Hari Ini (.ics)
+            </button>
+            <button id="browser-notif-btn" type="button" class="w-full py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder dark:border-nightBorder text-xs font-bold">
+              🔔 Aktifkan Notifikasi Browser (Opsional)
+            </button>
+          </div>
+        </div>
+
+        <div id="plan-activity-list" class="space-y-2"></div>
+      </section>
+
+      <!-- TAB 3: JEJAK 30 HARI -->
+      <section id="tab-journey" class="tab-view space-y-4 hidden">
+        <div class="p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm space-y-3">
+          <div>
+            <h2 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">🗺️ Jejak 30 Hari</h2>
+            <p class="text-[11px] text-warmMuted dark:text-stone-300">Peta lentera desa—setiap langkah & istirahatmu dihargai. Tanpa angka persen atau tanda silang merah.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 text-[11px] text-warmMuted dark:text-stone-300">
+            <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-warmGold dark:bg-nightGold inline-block"></i> Lentera Menyala</span>
+            <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-sky-300 inline-block"></i> Istirahat / Uzur</span>
+            <span class="flex items-center gap-1.5"><i class="w-3 h-3 rounded-full bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder inline-block"></i> Menanti</span>
+          </div>
+          <div id="journey-grid" class="grid grid-cols-5 gap-2.5 pt-1"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-parchmentSoft/70 dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold text-warmBrown dark:text-nightText">Hari Istirahat / Uzur</p>
+            <p class="text-[11px] text-warmMuted dark:text-stone-300">Catatan lembut pribadi, bukan tagihan.</p>
+          </div>
+          <span id="uzur-summary-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-200">0 Hari</span>
+        </div>
+      </section>
+
+      <!-- TAB 4: PENGATURAN -->
+      <section id="tab-settings" class="tab-view space-y-4 hidden">
+        <!-- Theme & Profile -->
+        <div class="p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder shadow-sm space-y-3.5">
+          <h2 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">Pengaturan & Profil</h2>
+
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-parchmentSoft/60 dark:bg-nightSoft">
+            <div>
+              <p class="text-xs font-bold text-warmBrown dark:text-nightText">Tema Tampilan</p>
+              <p class="text-[11px] text-warmMuted dark:text-stone-300">Terang Hangat atau Malam Lentera.</p>
+            </div>
+            <button id="theme-toggle-btn" type="button" class="px-3.5 py-2 rounded-xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder text-xs font-bold text-sage dark:text-nightGold">
+              <span id="theme-btn-text">☀️ Terang Hangat</span>
+            </button>
+          </div>
+
+          <div class="space-y-1">
+            <label for="cfg-name" class="block text-xs font-bold">Nama Panggilan</label>
+            <input id="cfg-name" type="text" maxlength="24" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs font-medium" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="cfg-gender" class="block text-xs font-bold mb-1">Profil</label>
+              <select id="cfg-gender" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs font-medium">
+                <option value="male">Laki-laki</option>
+                <option value="female">Perempuan</option>
+                <option value="skip">Lewati</option>
+              </select>
+            </div>
+            <div>
+              <label for="cfg-rhythm" class="block text-xs font-bold mb-1">Ritme</label>
+              <select id="cfg-rhythm" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs font-medium">
+                <option value="santai">Santai</option>
+                <option value="seimbang">Seimbang</option>
+                <option value="intensif">Intensif</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="save-cfg-btn" type="button" class="w-full py-2.5 rounded-xl bg-sage text-white text-xs font-bold hover:bg-sageDark transition">Simpan Profil</button>
+        </div>
+
+        <!-- Dukung & Berbagi -->
+        <button id="open-support-btn" type="button" class="w-full p-4 rounded-3xl bg-parchmentSoft/80 dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder flex items-center justify-between text-left hover:border-warmGold dark:hover:border-nightGold transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-warmGold/20 dark:bg-nightGold/20 flex items-center justify-center text-lg">🤲</span>
+            <div>
+              <p class="text-xs font-extrabold text-warmBrown dark:text-nightText">Dukung & Berbagi</p>
+              <p class="text-[11px] text-warmMuted dark:text-stone-300">Sedekah masjid terdekat & info QRIS opsional.</p>
+            </div>
+          </div>
+          <span class="text-warmMuted text-lg">›</span>
+        </button>
+
+        <!-- Admin Panel Button -->
+        <button id="open-admin-btn" type="button" class="w-full p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder flex items-center justify-between text-left hover:border-sage transition">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-sage/15 dark:bg-nightSoft flex items-center justify-center text-lg">🛠️</span>
+            <div>
+              <p class="text-xs font-extrabold text-warmBrown dark:text-nightText">Panel Editor Admin</p>
+              <p class="text-[11px] text-warmMuted dark:text-stone-300">Unggah gambar kampung, edit amalan & QRIS.</p>
+            </div>
+          </div>
+          <span class="text-warmMuted text-lg">›</span>
+        </button>
+
+        <!-- Backup JSON -->
+        <div class="p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder space-y-2.5">
+          <h3 class="text-sm font-extrabold text-warmBrown dark:text-nightText">Cadangan Data Lokal</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="export-json-btn" type="button" class="py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder dark:border-nightBorder text-xs font-bold">Ekspor JSON</button>
+            <label class="py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder dark:border-nightBorder text-xs font-bold text-center cursor-pointer">
+              Impor JSON
+              <input id="import-json-input" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-parchmentCard/95 dark:bg-nightCard/95 backdrop-blur border-t border-parchmentBorder dark:border-nightBorder px-2 py-2 flex justify-around z-30">
+      <button data-nav="tab-home" type="button" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-[11px]">
+        <span class="text-base">🏮</span><span>Beranda</span>
+      </button>
+      <button data-nav="tab-plan" type="button" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-[11px]">
+        <span class="text-base">📅</span><span>Rencana</span>
+      </button>
+      <button data-nav="tab-journey" type="button" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-[11px]">
+        <span class="text-base">🗺️</span><span>Jejak 30 Hari</span>
+      </button>
+      <button data-nav="tab-settings" type="button" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-[11px]">
+        <span class="text-base">⚙️</span><span>Pengaturan</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAL: LIHAT DALIL ==================== -->
+    <div id="dalil-modal" class="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4 hidden">
+      <div class="w-full max-w-sm rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder p-5 space-y-3 soft-pop">
+        <div class="flex items-start justify-between gap-2">
+          <h3 id="dalil-modal-title" class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">Dalil</h3>
+          <button id="close-dalil-btn" type="button" class="px-2.5 py-1 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-xs font-bold">Tutup</button>
+        </div>
+        <p id="dalil-modal-note" class="text-xs text-warmMuted dark:text-stone-300 leading-relaxed"></p>
+        <div class="p-3.5 rounded-2xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder">
+          <p id="dalil-modal-text" class="text-xs font-semibold text-warmBrown dark:text-nightText leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: TOMBOL NAPAS ==================== -->
+    <div id="breath-modal" class="fixed inset-0 z-50 bg-black/55 flex items-end justify-center hidden">
+      <div class="w-full max-w-[430px] rounded-t-3xl bg-parchmentCard dark:bg-nightCard border-t border-parchmentBorder dark:border-nightBorder p-5 space-y-3 soft-pop">
+        <div class="flex items-start justify-between">
+          <div>
+            <h3 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">🌱 Tarik Napas Pelan</h3>
+            <p class="text-xs text-warmMuted dark:text-stone-300">Tarik napas 4 detik… tahan 2 detik… hembuskan pelan.</p>
+          </div>
+          <button id="close-breath-btn" type="button" class="px-3 py-1 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-xs font-bold">Tutup</button>
+        </div>
+        <div class="space-y-2">
+          <button id="breath-santai-btn" type="button" class="w-full p-3.5 rounded-2xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-left">
+            <p class="text-xs font-extrabold text-sage dark:text-nightGold">Ubah ke Ritme Santai</p>
+            <p class="text-[11px] text-warmMuted dark:text-stone-300">Fokus ke 4 langkah paling ringan saja hari ini.</p>
+          </button>
+          <button id="breath-uzur-btn" type="button" class="w-full p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-left">
+            <p class="text-xs font-extrabold text-sky-700 dark:text-sky-300">Aktifkan Uzur / Istirahat</p>
+            <p class="text-[11px] text-warmMuted dark:text-stone-300">Lentera akan bersinar lembut menemanimu istirahat.</p>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: DUKUNG & BERBAGI ==================== -->
+    <div id="support-modal" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
+      <div class="w-full max-w-sm rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder p-5 space-y-4 soft-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">🤲 Dukung & Berbagi</h3>
+          <button id="close-support-btn" type="button" class="px-2.5 py-1 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-xs font-bold">Tutup</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-parchmentSoft dark:bg-nightSoft">
+          <button id="support-tab-masjid" type="button" class="py-2 rounded-xl text-[11px] font-bold transition">Sedekah Masjid</button>
+          <button id="support-tab-dev" type="button" class="py-2 rounded-xl text-[11px] font-bold transition">Dukung Pengembang</button>
+        </div>
+        <div id="support-panel-masjid" class="p-3.5 rounded-2xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder space-y-2 text-xs leading-relaxed">
+          <p class="font-extrabold text-sage dark:text-nightGold">🕌 Sedekah ke Masjid Terdekat</p>
+          <p>Aplikasi ini <b>100% gratis</b>. Jika ada rezeki lebih, prioritaskan menyalurkannya ke kotak amal <b>masjid/mushola sekitar</b>, tetangga, atau lembaga resmi di kotamu.</p>
+          <p class="text-[11px] text-warmMuted dark:text-stone-400">“Sedekah tidak akan mengurangi harta.” (HR. Muslim)</p>
+        </div>
+        <div id="support-panel-dev" class="space-y-2.5 hidden">
+          <p class="text-[11px] text-warmMuted dark:text-stone-300">Sepenuhnya <b>opsional & sukarela</b>. Semua fitur tetap gratis selamanya tanpa donasi.</p>
+          <div class="p-4 rounded-2xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder flex flex-col items-center text-center space-y-2">
+            <img id="qris-img-preview" alt="QRIS Opsional" class="w-36 h-36 rounded-xl object-contain hidden border border-parchmentBorder" />
+            <div id="qris-placeholder" class="w-36 h-36 rounded-xl border-2 border-dashed border-warmGold/60 flex flex-col items-center justify-center text-[10px] font-bold text-warmMuted">
+              <span class="text-2xl mb-1">▦</span>
+              Placeholder QRIS
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: PANEL EDITOR ADMIN ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 hidden">
+      <div class="w-full max-w-sm max-h-[85vh] overflow-y-auto no-scrollbar rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder p-5 space-y-4 soft-pop">
+        <div class="flex items-center justify-between">
+          <h3 class="font-cozy text-base font-extrabold text-warmBrown dark:text-nightText">🛠️ Panel Editor Admin</h3>
+          <button id="close-admin-btn" type="button" class="px-2.5 py-1 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-xs font-bold">Tutup</button>
+        </div>
+
+        <!-- Upload & Reset Custom Village Image -->
+        <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
+          <p class="text-xs font-extrabold">🖼️ Gambar Utama Kampung Ramadhan (16:9)</p>
+          <p class="text-[11px] text-warmMuted dark:text-stone-300">Unggah ilustrasi PNG/JPG/WebP agar tersimpan otomatis di perangkat ini. Overlay suasana jam tetap berjalan di atasnya.</p>
+          <div class="flex gap-2">
+            <label class="flex-1 py-2 rounded-xl bg-sage text-white text-xs font-bold text-center cursor-pointer hover:bg-sageDark transition">
+              Unggah Gambar Kampung
+              <input id="adm-img-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="adm-img-reset" type="button" class="px-3 py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder dark:border-nightBorder text-xs font-bold">
+              Reset
+            </button>
+          </div>
+          <p id="adm-img-status" class="text-[10.5px] font-semibold text-warmMuted dark:text-stone-400">Menggunakan ilustrasi bawaan.</p>
+        </div>
+
+        <!-- QRIS Config -->
+        <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold">Info Donasi / QRIS Opsional</p>
+            <label class="flex items-center gap-1.5 text-[11px] font-semibold">
+              <input id="adm-qris-show" type="checkbox" class="accent-sage" /> Tampil
+            </label>
+          </div>
+          <input id="adm-qris-owner" type="text" placeholder="Nama penerima" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <input id="adm-qris-note" type="text" placeholder="Catatan singkat" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <input id="adm-qris-url" type="url" placeholder="URL gambar QRIS (opsional)" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <button id="adm-save-qris" type="button" class="w-full py-2 rounded-xl bg-sage text-white text-xs font-bold">Simpan Info QRIS</button>
+        </div>
+
+        <!-- Add Activity -->
+        <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
+          <p class="text-xs font-extrabold">Tambah Amalan Baru</p>
+          <input id="adm-act-title" type="text" placeholder="Judul amalan" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="adm-act-slot" class="px-2.5 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs">
+              <option value="subuh">Subuh & Sahur</option>
+              <option value="pagi">Pagi</option>
+              <option value="siang">Siang</option>
+              <option value="ngabuburit">Ngabuburit</option>
+              <option value="malam">Malam</option>
+            </select>
+            <input id="adm-act-time" type="time" value="05:00" class="px-2.5 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          </div>
+          <input id="adm-act-desc" type="text" placeholder="Deskripsi singkat" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <input id="adm-act-dalil" type="text" placeholder="Dalil / rujukan singkat" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs" />
+          <button id="adm-add-act" type="button" class="w-full py-2 rounded-xl bg-warmGold text-white text-xs font-bold">+ Tambah Amalan</button>
+        </div>
+
+        <!-- Export Default Config for Sharing -->
+        <div class="space-y-2 pb-3 border-b border-parchmentBorder/70 dark:border-nightBorder">
+          <p class="text-xs font-extrabold">📋 Terapkan ke Semua Pengguna (Opsi 1)</p>
+          <p class="text-[11px] text-warmMuted dark:text-stone-300">Salin konfigurasi terbaru (gambar kampung, amalan & QRIS) untuk ditempel ke blok default <code>index.html</code> sebelum dibagikan.</p>
+          <button id="adm-copy-default-btn" type="button" class="w-full py-2 rounded-xl bg-sage/15 dark:bg-nightGold/20 border border-sage/40 dark:border-nightGold/40 text-sage dark:text-nightGold text-xs font-bold hover:bg-sage/25 transition">
+            Salin Konfigurasi Default
+          </button>
+        </div>
+
+        <div id="adm-list" class="space-y-1.5"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SALIN HARI ==================== -->
+    <div id="copy-modal" class="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4 hidden">
+      <div class="w-full max-w-xs rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder p-5 space-y-3 soft-pop">
+        <h3 class="text-sm font-extrabold">Salin Rencana ke Hari Lain</h3>
+        <select id="copy-target-select" class="w-full px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg border border-parchmentBorder dark:border-nightBorder text-xs font-bold"></select>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="copy-cancel" type="button" class="py-2 rounded-xl bg-parchmentSoft dark:bg-nightSoft text-xs font-bold">Batal</button>
+          <button id="copy-ok" type="button" class="py-2 rounded-xl bg-sage text-white text-xs font-bold">Salin</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-warmBrown dark:bg-nightGold text-parchment dark:text-nightBg text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]"></div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'amalan_ramadhan_2027_cozy_v2';
+
+      const TIME_SLOTS = [
+        { key: 'subuh', label: 'Subuh & Sahur', icon: '🌅' },
+        { key: 'pagi', label: 'Pagi', icon: '☀️' },
+        { key: 'siang', label: 'Siang', icon: '🌤️' },
+        { key: 'ngabuburit', label: 'Ngabuburit', icon: '🌇' },
+        { key: 'malam', label: 'Malam', icon: '🌙' }
+      ];
+
+      const DEFAULT_ACTIVITIES = [
+        {
+          id: 'sahur', title: 'Niat & Sahur Berkah', slot: 'subuh', time: '04:00', isPrayer: false, role: 'inti', icon: 'bowl',
+          desc: 'Sunnah • Secangkir air & kurma pun berkah.', ref: 'HR. Bukhari',
+          dalil: 'HR. Bukhari & Muslim: “Bersahurlah kalian karena dalam sahur terdapat keberkahan.”',
+          actionLabel: 'Lihat Dalil',
+          warmNotes: ['Seteguk air dan niat tulus pun sudah berkah hari ini.', 'Bangun pelan-pelan ya, semoga sahurmu membawa tenaga dan ketenangan.']
+        },
+        {
+          id: 'subuh', title: 'Shalat Subuh Tepat Waktu', slot: 'subuh', time: '04:35', isPrayer: true, role: 'inti', icon: 'rug',
+          desc: 'Utama • Awal berkah harimu.', ref: 'QS. Al-Baqarah: 238',
+          dalil: 'QS. Al-Baqarah: 238 — Peliharalah semua shalat dan shalat wustha.',
+          actionLabel: 'Mulai Saja',
+          warmNotes: ['Dua rakaat Subuh yang tenang menemani pagi yang baru.', 'Mulai saja pelan-pelan, tak perlu terburu-buru.']
+        },
+        {
+          id: 'dzikir_pagi', title: 'Dzikir Pagi', slot: 'pagi', time: '06:00', isPrayer: false, role: 'sunnah', icon: 'tasbih',
+          desc: 'Sunnah • Cukup 2 menit / baca Istighfar.', ref: 'QS. Ghafir: 55',
+          dalil: 'QS. Ghafir: 55 — Bertasbihlah dengan memuji Tuhanmu pada waktu petang dan pagi.',
+          actionLabel: 'Santai & Ringan',
+          warmNotes: ['Dua menit tenang sebelum aktivitas hari ini bisa menyejukkan hati.', 'Boleh sambil duduk santai dengan teh hangat.']
+        },
+        {
+          id: 'quran', title: 'Baca Al-Qur\'an (Sebisanya)', slot: 'pagi', time: '07:00', isPrayer: false, role: 'inti', icon: 'quran',
+          desc: 'Bisa satu ayat saja, atau dengerin murottal.', ref: 'QS. Al-Muzzammil: 20',
+          dalil: 'QS. Al-Muzzammil: 20 — Bacalah apa yang mudah bagimu dari Al-Qur\'an.',
+          actionLabel: '+ Baca Seayat',
+          warmNotes: ['Satu ayat pun sudah menghidupkan hati hari ini.', 'Lagi lelah? Simak murottal pun menyejukkan.']
+        },
+        {
+          id: 'dzuhur', title: 'Shalat Dzuhur', slot: 'siang', time: '12:00', isPrayer: true, role: 'inti', icon: 'rug',
+          desc: 'Utama • Jeda sejenak di tengah siang.', ref: 'QS. An-Nisa: 103',
+          dalil: 'QS. An-Nisa: 103 — Sesungguhnya shalat adalah kewajiban yang ditentukan waktunya.',
+          actionLabel: 'Mulai Saja',
+          warmNotes: ['Rehat sejenak dari sibuknya siang untuk menenangkan pikiran.']
+        },
+        {
+          id: 'sedekah', title: 'Sedekah Kecil', slot: 'siang', time: '13:30', isPrayer: false, role: 'sunnah', icon: 'heart',
+          desc: 'Sunnah • Senyum, air minum, atau pesan baik.', ref: 'HR. Muslim',
+          dalil: 'HR. Muslim — Senyummu di hadapan saudaramu adalah sedekah.',
+          actionLabel: 'Lihat Dalil',
+          warmNotes: ['Kebaikan kecil hari ini bisa menjadi cahaya bagi orang lain.']
+        },
+        {
+          id: 'ashar', title: 'Shalat Ashar', slot: 'siang', time: '15:20', isPrayer: true, role: 'inti', icon: 'rug',
+          desc: 'Utama • Menjaga langkah di sore hari.', ref: 'QS. Al-Baqarah: 238',
+          dalil: 'QS. Al-Baqarah: 238 — Peliharalah shalat (Ashar) dengan tenang.',
+          actionLabel: 'Mulai Saja',
+          warmNotes: ['Satu langkah tenang sebelum waktu ngabuburit tiba.']
+        },
+        {
+          id: 'ngabuburit', title: 'Dzikir Petang & Doa Sore', slot: 'ngabuburit', time: '17:15', isPrayer: false, role: 'sunnah', icon: 'tasbih',
+          desc: 'Sunnah • Sambil menunggu waktu berbuka.', ref: 'QS. Ghafir: 55',
+          dalil: 'QS. Ghafir: 55 — Bertasbihlah pada waktu petang dan pagi.',
+          actionLabel: 'Lihat Dalil',
+          warmNotes: ['Langit sore mulai hangat—selipkan satu doa tulus hari ini.']
+        },
+        {
+          id: 'maghrib', title: 'Shalat Maghrib & Berbuka', slot: 'malam', time: '18:10', isPrayer: true, role: 'inti', icon: 'bowl',
+          desc: 'Utama • Alhamdulillah, sudah bertahan hari ini.', ref: 'HR. Abu Dawud',
+          dalil: 'HR. Abu Dawud — Doa orang yang berpuasa saat berbuka tidak tertolak.',
+          actionLabel: 'Lihat Dalil',
+          warmNotes: ['Selamat berbuka! Kamu sudah melalui hari ini dengan baik.']
+        },
+        {
+          id: 'isya', title: 'Shalat Isya', slot: 'malam', time: '19:20', isPrayer: true, role: 'inti', icon: 'rug',
+          desc: 'Utama • Menutup shalat wajib dengan damai.', ref: 'HR. Muslim',
+          dalil: 'HR. Muslim — Shalat Isya berjamaah memiliki keutamaan besar.',
+          actionLabel: 'Mulai Saja',
+          warmNotes: ['Isya yang tenang membuat malam terasa lebih lapang.']
+        },
+        {
+          id: 'tarawih', title: 'Shalat Tarawih', slot: 'malam', time: '19:45', isPrayer: true, role: 'sunnah', icon: 'lantern',
+          desc: 'Sunnah • Sesuai tenaga malam ini.', ref: 'HR. Bukhari',
+          dalil: 'HR. Bukhari & Muslim — Menghidupkan malam Ramadhan dengan iman & ikhlas.',
+          actionLabel: 'Lihat Dalil',
+          warmNotes: ['Berapa pun rakaat yang kamu mampu malam ini tetap indah.']
+        }
+      ];
+
+      function createDefaultState() {
+        const allIds = DEFAULT_ACTIVITIES.map(a => a.id);
+        const days = {};
+        for (let d = 1; d <= 30; d++) {
+          days[d] = { planned: [...allIds], done: {}, place: {}, uzur: false };
+        }
+        // Pre-seed 2 gentle checkmarks on Day 1 so the cozy glow greets the user immediately
+        days[1].done['sahur'] = true;
+        days[1].done['subuh'] = true;
+        days[1].place['subuh'] = 'masjid';
+
+        return {
+          theme: 'light',
+          name: 'Ahmad',
+          gender: 'male',
+          rhythm: 'santai',
+          startDate: '2027-02-08',
+          currentDay: 1,
+          activeTab: 'tab-home',
+          activeSlot: 'subuh',
+          moodOverride: 'auto',
+          customVillageImage: '',
+          icsPreset: 'warm',
+          qris: {
+            show: true,
+            owner: 'Pengembang Amalan Ramadhan 2027',
+            note: 'Opsional — untuk patungan domain & pemeliharaan web statis.',
+            url: ''
+          },
+          activities: JSON.parse(JSON.stringify(DEFAULT_ACTIVITIES)),
+          days
+        };
+      }
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = createDefaultState();
+          return Object.assign(base, parsed, { qris: Object.assign(base.qris, parsed.qris || {}) });
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+      function getDay(d) {
+        if (!state.days[d]) state.days[d] = { planned: state.activities.map(a => a.id), done: {}, place: {}, uzur: false };
+        return state.days[d];
+      }
+
+      let toastTimer;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2400);
+      }
+
+      function getIconSvg(name) {
+        const icons = {
+          bowl: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M6 16h20a9 9 0 0 1-18 0Z" fill="#d9e4ea" stroke="#5b6d78" stroke-width="1.6"/><circle cx="13" cy="14" r="2.2" fill="#6f4124"/><circle cx="18" cy="13.5" r="2.4" fill="#8b522e"/><circle cx="16" cy="11.5" r="2" fill="#5e361e"/></svg>`,
+          rug: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><rect x="8" y="6" width="16" height="20" rx="2" fill="#b34a3c" stroke="#5c2820" stroke-width="1.4"/><rect x="11" y="9" width="10" height="14" rx="1" fill="#d98b5f"/><path d="M16 11l3.5 4.5v5.5h-7v-5.5L16 11Z" fill="#fdf6e3"/></svg>`,
+          tasbih: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="15" r="8" stroke="#9e5a36" stroke-width="2" stroke-dasharray="2.5 2.5"/><path d="M16 23v4M13.5 26l2.5 2 2.5-2" stroke="#c88d32" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+          quran: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M5 10c4-1 8 0 11 2v13c-3-2-7-3-11-2V10Z" fill="#fff8e8" stroke="#7a5330" stroke-width="1.4"/><path d="M27 10c-4-1-8 0-11 2v13c3-2 7-3 11-2V10Z" fill="#f5e6c8" stroke="#7a5330" stroke-width="1.4"/><path d="M8 14h5M8 17h5M19 14h5M19 17h5" stroke="#c2a478" stroke-width="1.2"/></svg>`,
+          heart: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M16 25s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 6.2-8 11-8 11Z" fill="#e58c73" stroke="#8a3e2b" stroke-width="1.3"/></svg>`,
+          lantern: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M16 5v3" stroke="#5c4228" stroke-width="1.8"/><rect x="11" y="8" width="10" height="3" rx="1" fill="#3f6d52"/><rect x="10" y="11" width="12" height="12" rx="3" fill="#f4c55b" stroke="#8a5a14" stroke-width="1.3"/><rect x="13" y="14" width="6" height="6" rx="1.5" fill="#fff5cc"/><rect x="11" y="23" width="10" height="3" rx="1" fill="#3f6d52"/></svg>`
+        };
+        return icons[name] || icons.lantern;
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('theme-btn-text').textContent = isDark ? '🌙 Malam Lentera' : '☀️ Terang Hangat';
+      }
+
+      function getSky() {
+        const isDark = state.theme === 'dark';
+        if (isDark) {
+          return {
+            top: '#181a2f',
+            mid: '#2c3154',
+            bot: '#4c3e5e',
+            grass: '#22332c',
+            path: '#4a3e38',
+            sun: false,
+            moon: true
+          };
+        }
+        return {
+          top: '#e8986b',
+          mid: '#f4c089',
+          bot: '#fbe0b5',
+          grass: '#6f8f5e',
+          path: '#d7b892',
+          sun: true,
+          moon: false
+        };
+      }
+
+      function getActiveMood() {
+        if (state.moodOverride && state.moodOverride !== 'auto') return state.moodOverride;
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        if (mins >= 210 && mins <= 359) return 'subuh';      // 03:30–05:59
+        if (mins >= 360 && mins <= 899) return 'pagi';       // 06:00–14:59
+        if (mins >= 900 && mins <= 1079) return 'ngabuburit'; // 15:00–17:59
+        return 'malam';                                      // 18:00–03:29
+      }
+
+      const MOOD_META = {
+        subuh: { label: 'Subuh & Sahur', icon: '🌅', overlay: 'linear-gradient(180deg, rgba(67,56,120,0.48) 0%, rgba(244,196,141,0.22) 100%)', filter: 'brightness(0.88) saturate(0.95)' },
+        pagi: { label: 'Pagi & Siang', icon: '☀️', overlay: 'linear-gradient(180deg, rgba(255,248,225,0.18) 0%, rgba(255,235,190,0.14) 100%)', filter: 'brightness(1.06) saturate(1.02)' },
+        ngabuburit: { label: 'Ngabuburit', icon: '🌇', overlay: 'linear-gradient(180deg, rgba(224,116,60,0.22) 0%, rgba(247,201,129,0.26) 100%)', filter: 'brightness(1.0) saturate(1.08)' },
+        malam: { label: 'Malam Lentera', icon: '🌙', overlay: 'linear-gradient(180deg, rgba(20,24,52,0.58) 0%, rgba(44,36,68,0.42) 100%)', filter: 'brightness(0.76) contrast(1.05)' }
+      };
+
+      function renderDiorama() {
+        const dayObj = getDay(state.currentDay);
+        const moodKey = getActiveMood();
+        const mood = MOOD_META[moodKey] || MOOD_META.ngabuburit;
+        const doneItems = state.activities.filter(a => dayObj.planned.includes(a.id) && dayObj.done[a.id]);
+        const doneCount = doneItems.length;
+
+        const imgEl = document.getElementById('diorama-img');
+        const fallbackEl = document.getElementById('diorama-fallback');
+        const overlayEl = document.getElementById('diorama-overlay');
+        const sparklesEl = document.getElementById('diorama-sparkles');
+        const moodBadge = document.getElementById('mood-badge');
+
+        // Apply custom uploaded image if available, otherwise show fallback SVG
+        if (state.customVillageImage) {
+          imgEl.src = state.customVillageImage;
+          imgEl.style.filter = mood.filter;
+          imgEl.classList.remove('hidden');
+          fallbackEl.classList.add('hidden');
+        } else {
+          imgEl.classList.add('hidden');
+          fallbackEl.classList.remove('hidden');
+          const sky = getSky();
+          const masjidLit = doneItems.some(a => a.isPrayer && dayObj.place[a.id] === 'masjid');
+          const rumahLit = doneItems.some(a => a.isPrayer && (dayObj.place[a.id] || 'rumah') === 'rumah') || doneCount > 0;
+          fallbackEl.innerHTML = `
+            <svg class="w-full h-full block" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="${sky.top}"/>
+                  <stop offset="52%" stop-color="${sky.mid}"/>
+                  <stop offset="100%" stop-color="${sky.bot}"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="180" fill="url(#skyGrad)"/>
+              ${sky.sun ? `<circle cx="160" cy="96" r="22" fill="#fff3c4" opacity="0.72"/>` : ''}
+              ${sky.moon ? `<path d="M284 24 a11 11 0 1 0 8 15 a9 9 0 1 1 -8 -15z" fill="#f9e18b"/>` : ''}
+              <path d="M0 116 Q60 90 130 114 T260 110 L320 116 V180 H0 Z" fill="${sky.grass}" opacity="0.45"/>
+              <rect x="0" y="122" width="320" height="58" fill="${sky.grass}"/>
+              <polygon points="122,180 198,180 174,122 146,122" fill="${sky.path}"/>
+              <g>
+                <rect x="44" y="96" width="66" height="40" fill="#f3e6ca" stroke="#6b5139" stroke-width="1.2"/>
+                <path d="M58 96 C58 72, 96 72, 96 96 Z" fill="#d8962e" stroke="#6b5139" stroke-width="1.1"/>
+                <path d="M70 136 V118 a7 7 0 0 1 14 0 V136 Z" fill="${masjidLit ? '#f4c55b' : '#705841'}" class="${masjidLit ? 'window-pulse' : ''}"/>
+              </g>
+              <g>
+                <rect x="202" y="102" width="76" height="34" fill="#f2e1c4" stroke="#6b4d34" stroke-width="1.2"/>
+                <polygon points="193,103 240,76 287,103" fill="#9c5a37" stroke="#5a3622" stroke-width="1.2"/>
+                <rect x="242" y="112" width="22" height="14" rx="2" fill="${rumahLit ? '#f4c55b' : '#7a6959'}" class="${rumahLit ? 'window-pulse' : ''}"/>
+              </g>
+            </svg>`;
+        }
+
+        overlayEl.style.background = mood.overlay;
+        sparklesEl.classList.toggle('hidden', moodKey !== 'malam');
+        moodBadge.textContent = `${mood.icon} ${mood.label}`;
+
+        // Render Hanging Lantern Strip (Hari 1–5)
+        const strip = document.getElementById('lantern-strip');
+        strip.innerHTML = '';
+        for (let i = 1; i <= 5; i++) {
+          const isLit = !dayObj.uzur && i <= Math.max(1, doneCount);
+          const isRest = dayObj.uzur && i === 1;
+          const badge = document.createElement('div');
+          badge.className = `flex flex-col items-center ${isLit || isRest ? 'lantern-lit' : 'opacity-70'}`;
+          badge.innerHTML = `
+            <span class="w-[1px] h-2 bg-amber-900/60"></span>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold border shadow-sm ${isRest ? 'bg-sky-200 border-sky-400 text-sky-900' : (isLit ? 'bg-amber-300 border-amber-600 text-amber-950' : 'bg-parchmentCard/80 border-parchmentBorder text-warmMuted')}">
+              H-${i}
+            </span>`;
+          strip.appendChild(badge);
+        }
+
+        // Render Mood Override Pills
+        const moodPills = document.getElementById('mood-pills');
+        moodPills.innerHTML = '';
+        [
+          { key: 'auto', label: '⏱ Auto Jam' },
+          { key: 'subuh', label: '🌅 Subuh' },
+          { key: 'pagi', label: '☀️ Pagi' },
+          { key: 'ngabuburit', label: '🌇 Ngabuburit' },
+          { key: 'malam', label: '🌙 Malam' }
+        ].forEach(opt => {
+          const active = (state.moodOverride || 'auto') === opt.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-2.5 py-1 rounded-full text-[10.5px] font-bold whitespace-nowrap border transition ${active ? 'bg-sage text-white border-sage' : 'bg-parchmentCard dark:bg-nightCard border-parchmentBorder dark:border-nightBorder text-warmMuted dark:text-stone-300'}`;
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            state.moodOverride = opt.key;
+            saveState();
+            renderDiorama();
+          });
+          moodPills.appendChild(btn);
+        });
+
+        const bubbleEl = document.getElementById('diorama-bubble-text');
+        const mascotEl = document.getElementById('mascot-icon');
+        if (dayObj.uzur) {
+          mascotEl.textContent = '☕';
+          bubbleEl.textContent = 'Waktunya istirahat dengan tenang ya~ Tak ada yang hilang dari niat baikmu.';
+        } else if (doneCount === 0) {
+          mascotEl.textContent = '🌱';
+          bubbleEl.textContent = 'Mulai dari satu langkah paling ringan dulu ya~';
+        } else {
+          mascotEl.textContent = '🏮';
+          bubbleEl.textContent = `${doneCount} amalan menyala hari ini! Pelan-pelan asal istiqamah ya~ ❤️`;
+        }
+      }
+
+      function renderHome() {
+        const dayObj = getDay(state.currentDay);
+        const rLabel = state.rhythm.charAt(0).toUpperCase() + state.rhythm.slice(1);
+        document.getElementById('header-sub').textContent = `Hari ke-${state.currentDay} • Ritme ${rLabel}`;
+        document.getElementById('day-pill-home').textContent = `Hari ke-${state.currentDay}`;
+        document.getElementById('greeting-title').textContent = `Ahlan, ${state.name || 'Sahabat'}! ✨`;
+        document.getElementById('greeting-subtitle').textContent = `Mari melangkah pelan hari ini • Ritme: ${rLabel} ☕`;
+        document.getElementById('avatar-box').textContent = state.gender === 'female' ? '🧕' : (state.gender === 'male' ? '🧔' : '🙂');
+
+        const uzurBtn = document.getElementById('uzur-toggle-btn');
+        uzurBtn.setAttribute('aria-pressed', String(dayObj.uzur));
+        if (dayObj.uzur) {
+          uzurBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border transition flex-shrink-0 shadow-sm bg-sky-100 dark:bg-sky-900/60 border-sky-300 dark:border-sky-600 text-sky-800 dark:text-sky-200';
+          document.getElementById('uzur-label').textContent = 'Istirahat Aktif';
+        } else {
+          uzurBtn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border transition flex-shrink-0 shadow-sm bg-parchmentCard dark:bg-nightCard border-parchmentBorder dark:border-nightBorder text-warmBrown dark:text-nightText';
+          document.getElementById('uzur-label').textContent = 'Uzur / Istirahat';
+        }
+
+        renderDiorama();
+
+        // Time Pills
+        const pillsWrap = document.getElementById('time-pills');
+        pillsWrap.innerHTML = '';
+        TIME_SLOTS.forEach(slot => {
+          const active = state.activeSlot === slot.key;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `px-3 py-1.5 rounded-full text-[11.5px] font-bold whitespace-nowrap border transition shadow-xs ${active ? 'bg-parchmentSoft dark:bg-nightGold/20 border-warmGold dark:border-nightGold text-warmBrown dark:text-nightGold' : 'bg-parchmentCard dark:bg-nightCard border-parchmentBorder/70 dark:border-nightBorder text-warmMuted dark:text-stone-300'}`;
+          btn.textContent = `${slot.icon} ${slot.label}`;
+          btn.addEventListener('click', () => {
+            state.activeSlot = slot.key;
+            saveState();
+            renderHome();
+          });
+          pillsWrap.appendChild(btn);
+        });
+
+        // Checklist Cards
+        const container = document.getElementById('checklist-container');
+        container.innerHTML = '';
+        const items = state.activities.filter(a => dayObj.planned.includes(a.id) && a.slot === state.activeSlot);
+
+        if (!items.length) {
+          container.innerHTML = `<div class="p-4 rounded-2xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder text-center text-xs text-warmMuted">Belum ada amalan pada waktu ini. Atur di tab <b>Rencana</b>.</div>`;
+          return;
+        }
+
+        items.forEach(item => {
+          const done = Boolean(dayObj.done[item.id]);
+          const place = dayObj.place[item.id] || (state.gender === 'female' ? 'rumah' : 'masjid');
+
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-2xl border transition shadow-sm soft-pop ${done ? 'bg-[#f1f6ef] dark:bg-[#1f2e2c] border-sage/40 dark:border-nightGold/45' : 'bg-parchmentCard dark:bg-nightCard border-parchmentBorder dark:border-nightBorder'}`;
+
+          const prayerRow = item.isPrayer ? `
+            <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-place-id="${item.id}" data-place-val="rumah" class="place-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition ${place === 'rumah' ? 'bg-parchmentSoft dark:bg-nightGold/20 border-warmGold dark:border-nightGold text-warmBrown dark:text-nightGold' : 'bg-parchment dark:bg-nightBg border-parchmentBorder/60 dark:border-nightBorder text-warmMuted'}">🏠 Rumah</button>
+              <button type="button" data-place-id="${item.id}" data-place-val="masjid" class="place-btn px-2.5 py-1 rounded-full text-[10.5px] font-bold border transition ${place === 'masjid' ? 'bg-sage/15 dark:bg-nightGold/20 border-sage dark:border-nightGold text-sage dark:text-nightGold' : 'bg-parchment dark:bg-nightBg border-parchmentBorder/60 dark:border-nightBorder text-warmMuted'}">🕌 Masjid</button>
+            </div>` : '';
+
+          card.innerHTML = `
+            <div class="flex items-start gap-2.5">
+              <button type="button" data-check="${item.id}" class="mt-1.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center flex-shrink-0 transition ${done ? 'bg-warmGold border-warmGold text-white' : 'border-parchmentBorder dark:border-nightBorder bg-parchment dark:bg-nightBg'}">
+                ${done ? '✓' : ''}
+              </button>
+              <div class="flex-shrink-0 mt-0.5">${getIconSvg(item.icon)}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="font-cozy text-[13.5px] font-extrabold text-warmBrown dark:text-nightText leading-snug ${done ? 'opacity-80' : ''}">${item.title}</p>
+                  <button type="button" data-ics-one="${item.id}" title="Ekspor ke Kalender HP (.ics)" class="text-xs px-1.5 py-0.5 rounded-lg bg-parchmentSoft/80 dark:bg-nightSoft text-warmMuted dark:text-nightGold flex-shrink-0">📅</button>
+                </div>
+                <p class="text-[11px] text-warmMuted dark:text-stone-300 mt-0.5">${item.desc}</p>
+                <div class="flex items-center justify-between gap-2 mt-2">
+                  <span class="text-[10.5px] font-semibold text-warmMuted/80 dark:text-stone-400">${item.ref}</span>
+                  <button type="button" data-dalil="${item.id}" class="px-2.5 py-1 rounded-full bg-parchmentSoft dark:bg-nightSoft border border-parchmentBorder/80 dark:border-nightBorder text-[10.5px] font-bold text-warmBrown dark:text-nightGold whitespace-nowrap">
+                    ${item.actionLabel || 'Lihat Dalil'}
+                  </button>
+                </div>
+                ${prayerRow}
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        container.querySelectorAll('[data-check]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.check;
+            dayObj.done[id] = !dayObj.done[id];
+            saveState();
+            renderHome();
+            renderJourney();
+            toast(dayObj.done[id] ? 'MasyaAllah, lentera kampung menyala ✨' : 'Centang dilepas, santai saja~');
+          });
+        });
+
+        container.querySelectorAll('.place-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            dayObj.place[btn.dataset.placeId] = btn.dataset.placeVal;
+            saveState();
+            renderHome();
+            toast(btn.dataset.placeVal === 'masjid' ? 'Jendela masjid ikut menyala hangat 🕌' : 'Jendela rumah ikut menyala hangat 🏠');
+          });
+        });
+
+        container.querySelectorAll('[data-dalil]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.activities.find(a => a.id === btn.dataset.dalil);
+            if (!item) return;
+            document.getElementById('dalil-modal-title').textContent = item.title;
+            document.getElementById('dalil-modal-note').textContent = item.desc;
+            document.getElementById('dalil-modal-text').textContent = item.dalil;
+            document.getElementById('dalil-modal').classList.remove('hidden');
+          });
+        });
+
+        container.querySelectorAll('[data-ics-one]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.activities.find(a => a.id === btn.dataset.icsOne);
+            if (item) downloadIcs([item], state.currentDay);
+          });
+        });
+      }
+
+      function dateForDay(dayNum) {
+        const d = new Date(state.startDate + 'T00:00:00');
+        d.setDate(d.getDate() + (dayNum - 1));
+        return d;
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function escIcs(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
+
+      function downloadIcs(items, dayNum) {
+        if (!items.length) return toast('Pilih minimal satu amalan dulu.');
+        const base = dateForDay(dayNum);
+        const y = base.getFullYear(), m = pad2(base.getMonth() + 1), d = pad2(base.getDate());
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Amalan Ramadhan 2027//Kampung Ramadhan//ID',
+          'CALSCALE:GREGORIAN'
+        ];
+        items.forEach(item => {
+          const [hh, mm] = (item.time || '05:00').split(':').map(Number);
+          const startStr = `${y}${m}${d}T${pad2(hh)}${pad2(mm)}00`;
+          const endD = new Date(base); endD.setHours(hh, mm + 15, 0, 0);
+          const endStr = `${endD.getFullYear()}${pad2(endD.getMonth() + 1)}${pad2(endD.getDate())}T${pad2(endD.getHours())}${pad2(endD.getMinutes())}00`;
+          const notes = item.warmNotes && item.warmNotes.length ? item.warmNotes : [item.desc];
+          const warm = notes[(dayNum - 1) % notes.length];
+
+          const summary = state.icsPreset === 'dalil' ? `🌙 ${item.title}` : `🌙 ${item.title} — Pelan-pelan ya`;
+          const desc = state.icsPreset === 'dalil' ? `${item.dalil}\n\n${item.desc}` : `${warm}\n\nRujukan: ${item.dalil}`;
+
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:ramadhan2027-d${dayNum}-${item.id}@kampung`,
+            `DTSTAMP:${y}${m}${d}T000000Z`,
+            `DTSTART:${startStr}`,
+            `DTEND:${endStr}`,
+            `SUMMARY:${escIcs(summary)}`,
+            `DESCRIPTION:${escIcs(desc)}`,
+            'BEGIN:VALARM',
+            'TRIGGER:-PT5M',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${escIcs(summary)}`,
+            'END:VALARM',
+            'END:VEVENT'
+          );
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = items.length === 1 ? `ramadhan2027-${items[0].id}.ics` : `ramadhan2027-hari-${dayNum}.ics`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast(`File kalender (${items.length} kegiatan) diunduh 📅`);
+      }
+
+      function renderPlan() {
+        const dayObj = getDay(state.currentDay);
+        document.getElementById('plan-day-badge').textContent = `Hari ke-${state.currentDay}`;
+        document.getElementById('plan-start-date').value = state.startDate;
+        document.getElementById('plan-date-label').textContent = dateForDay(state.currentDay).toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+        const grid = document.getElementById('plan-day-grid');
+        grid.innerHTML = '';
+        for (let d = 1; d <= 30; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `py-1.5 rounded-xl text-xs font-bold transition ${d === state.currentDay ? 'bg-sage text-white' : 'bg-parchmentSoft dark:bg-nightSoft text-warmBrown dark:text-nightText'}`;
+          btn.textContent = d;
+          btn.addEventListener('click', () => { state.currentDay = d; saveState(); renderAll(); });
+          grid.appendChild(btn);
+        }
+
+        document.querySelectorAll('.ics-preset-btn').forEach(btn => {
+          const active = state.icsPreset === btn.dataset.preset;
+          btn.className = `ics-preset-btn py-2 px-2 rounded-xl border text-[11px] font-bold transition ${active ? 'bg-parchmentSoft dark:bg-nightGold/20 border-warmGold dark:border-nightGold text-warmBrown dark:text-nightGold' : 'bg-parchment dark:bg-nightBg border-parchmentBorder dark:border-nightBorder text-warmMuted'}`;
+        });
+
+        const list = document.getElementById('plan-activity-list');
+        list.innerHTML = '';
+        state.activities.forEach(item => {
+          const checked = dayObj.planned.includes(item.id);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 p-3 rounded-2xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder';
+          row.innerHTML = `
+            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-sage" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${item.title}</p>
+                <p class="text-[10px] text-warmMuted dark:text-stone-400">${item.time} • ${item.ref}</p>
+              </div>
+            </label>
+            <button type="button" class="px-2 py-1 rounded-lg bg-parchmentSoft dark:bg-nightSoft text-[10px] font-bold text-sage dark:text-nightGold">+ .ics</button>
+          `;
+          row.querySelector('input').addEventListener('change', (e) => {
+            if (e.target.checked) { if (!dayObj.planned.includes(item.id)) dayObj.planned.push(item.id); }
+            else dayObj.planned = dayObj.planned.filter(x => x !== item.id);
+            saveState(); renderHome();
+          });
+          row.querySelector('button').addEventListener('click', () => downloadIcs([item], state.currentDay));
+          list.appendChild(row);
+        });
+      }
+
+      function renderJourney() {
+        const grid = document.getElementById('journey-grid');
+        grid.innerHTML = '';
+        let uzurCount = 0;
+        for (let d = 1; d <= 30; d++) {
+          const obj = getDay(d);
+          if (obj.uzur) uzurCount++;
+          const lit = Object.values(obj.done || {}).filter(Boolean).length > 0;
+          let cls = 'bg-parchmentSoft dark:bg-nightSoft border-parchmentBorder dark:border-nightBorder text-warmMuted';
+          let icon = '○';
+          if (obj.uzur) { cls = 'bg-sky-100 dark:bg-sky-900/50 border-sky-300 dark:border-sky-700 text-sky-800 dark:text-sky-200'; icon = '☕'; }
+          else if (lit) { cls = 'bg-warmGold/20 dark:bg-nightGold/20 border-warmGold dark:border-nightGold text-warmBrown dark:text-nightGold lantern-lit'; icon = '🏮'; }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `h-14 rounded-2xl border flex flex-col items-center justify-center transition ${cls} ${d === state.currentDay ? 'ring-2 ring-sage dark:ring-nightGold' : ''}`;
+          btn.innerHTML = `<span class="text-sm leading-none">${icon}</span><span class="text-[10px] font-bold mt-1">H-${d}</span>`;
+          btn.addEventListener('click', () => { state.currentDay = d; state.activeTab = 'tab-home'; saveState(); renderAll(); });
+          grid.appendChild(btn);
+        }
+        document.getElementById('uzur-summary-pill').textContent = `${uzurCount} Hari`;
+      }
+
+      function renderSettings() {
+        document.getElementById('cfg-name').value = state.name;
+        document.getElementById('cfg-gender').value = state.gender;
+        document.getElementById('cfg-rhythm').value = state.rhythm;
+
+        document.getElementById('adm-qris-show').checked = state.qris.show;
+        document.getElementById('adm-qris-owner').value = state.qris.owner;
+        document.getElementById('adm-qris-note').value = state.qris.note;
+        document.getElementById('adm-qris-url').value = state.qris.url || '';
+
+        const imgStatus = document.getElementById('adm-img-status');
+        if (imgStatus) {
+          imgStatus.textContent = state.customVillageImage ? 'Gambar kustom aktif di perangkat ini.' : 'Menggunakan ilustrasi bawaan.';
+        }
+        const img = document.getElementById('qris-img-preview');
+        const ph = document.getElementById('qris-placeholder');
+        if (state.qris.url) { img.src = state.qris.url; img.classList.remove('hidden'); ph.classList.add('hidden'); }
+        else { img.classList.add('hidden'); ph.classList.remove('hidden'); }
+        document.getElementById('support-tab-dev').classList.toggle('hidden', !state.qris.show);
+
+        const list = document.getElementById('adm-list');
+        list.innerHTML = '';
+        state.activities.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-parchment dark:bg-nightBg text-xs';
+          row.innerHTML = `<span class="truncate font-semibold">${item.title}</span><button type="button" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700">Hapus</button>`;
+          row.querySelector('button').addEventListener('click', () => {
+            state.activities = state.activities.filter(a => a.id !== item.id);
+            saveState(); renderAll(); toast('Amalan dihapus');
+          });
+          list.appendChild(row);
+        });
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.tab-view').forEach(el => el.classList.toggle('hidden', el.id !== state.activeTab));
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === state.activeTab;
+          btn.className = `nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl text-[11px] transition ${active ? 'bg-parchmentSoft dark:bg-nightSoft text-warmBrown dark:text-nightGold font-extrabold' : 'text-warmMuted dark:text-stone-400 font-medium'}`;
+        });
+      }
+
+      function renderAll() {
+        applyTheme(); renderHome(); renderPlan(); renderJourney(); renderSettings(); renderTabs();
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => { state.activeTab = b.dataset.nav; saveState(); renderTabs(); }));
+
+      document.getElementById('uzur-toggle-btn').addEventListener('click', () => {
+        const d = getDay(state.currentDay); d.uzur = !d.uzur; saveState(); renderAll();
+        toast(d.uzur ? 'Mode Uzur / Istirahat aktif ☕' : 'Kampung kembali menyala ✨');
+      });
+
+      document.getElementById('close-dalil-btn').addEventListener('click', () => document.getElementById('dalil-modal').classList.add('hidden'));
+
+      document.getElementById('breath-card-btn').addEventListener('click', () => document.getElementById('breath-modal').classList.remove('hidden'));
+      document.getElementById('close-breath-btn').addEventListener('click', () => document.getElementById('breath-modal').classList.add('hidden'));
+      document.getElementById('breath-santai-btn').addEventListener('click', () => {
+        state.rhythm = 'santai'; getDay(state.currentDay).planned = state.activities.slice(0, 4).map(a => a.id);
+        saveState(); document.getElementById('breath-modal').classList.add('hidden'); renderAll(); toast('Diubah ke porsi Santai 🌱');
+      });
+      document.getElementById('breath-uzur-btn').addEventListener('click', () => {
+        getDay(state.currentDay).uzur = true; saveState(); document.getElementById('breath-modal').classList.add('hidden'); renderAll(); toast('Mode Istirahat diaktifkan ☕');
+      });
+
+      document.getElementById('plan-start-date').addEventListener('change', (e) => { if (e.target.value) { state.startDate = e.target.value; saveState(); renderPlan(); } });
+      document.getElementById('plan-select-all').addEventListener('click', () => { getDay(state.currentDay).planned = state.activities.map(a => a.id); saveState(); renderAll(); toast('Semua amalan dipilih'); });
+      document.getElementById('plan-inti-only').addEventListener('click', () => { getDay(state.currentDay).planned = state.activities.filter(a => a.role === 'inti').map(a => a.id); saveState(); renderAll(); toast('Fokus amalan inti'); });
+      document.getElementById('plan-copy-btn').addEventListener('click', () => {
+        const sel = document.getElementById('copy-target-select'); sel.innerHTML = '';
+        for (let d = 1; d <= 30; d++) if (d !== state.currentDay) { const o = document.createElement('option'); o.value = d; o.textContent = `Hari ke-${d}`; sel.appendChild(o); }
+        document.getElementById('copy-modal').classList.remove('hidden');
+      });
+      document.getElementById('copy-cancel').addEventListener('click', () => document.getElementById('copy-modal').classList.add('hidden'));
+      document.getElementById('copy-ok').addEventListener('click', () => {
+        const t = Number(document.getElementById('copy-target-select').value);
+        getDay(t).planned = [...getDay(state.currentDay).planned]; saveState(); document.getElementById('copy-modal').classList.add('hidden'); toast(`Disalin ke Hari ke-${t}`);
+      });
+
+      document.querySelectorAll('.ics-preset-btn').forEach(b => b.addEventListener('click', () => { state.icsPreset = b.dataset.preset; saveState(); renderPlan(); }));
+      document.getElementById('export-ics-all-btn').addEventListener('click', () => {
+        const dayObj = getDay(state.currentDay);
+        downloadIcs(state.activities.filter(a => dayObj.planned.includes(a.id)), state.currentDay);
+      });
+      document.getElementById('browser-notif-btn').addEventListener('click', () => {
+        if (!('Notification' in window)) return toast('Browser tidak mendukung notifikasi.');
+        Notification.requestPermission().then(p => toast(p === 'granted' ? 'Notifikasi browser aktif 🔔' : 'Izin notifikasi belum aktif'));
+      });
+
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyTheme(); renderDiorama(); });
+      document.getElementById('save-cfg-btn').addEventListener('click', () => {
+        state.name = document.getElementById('cfg-name').value.trim() || 'Sahabat';
+        state.gender = document.getElementById('cfg-gender').value;
+        state.rhythm = document.getElementById('cfg-rhythm').value;
+        saveState(); renderAll(); toast('Profil disimpan ✨');
+      });
+
+      function setSupportTab(tab) {
+        const m = tab === 'masjid';
+        document.getElementById('support-panel-masjid').classList.toggle('hidden', !m);
+        document.getElementById('support-panel-dev').classList.toggle('hidden', m);
+        document.getElementById('support-tab-masjid').className = `py-2 rounded-xl text-[11px] font-bold transition ${m ? 'bg-parchmentCard dark:bg-nightCard text-sage dark:text-nightGold shadow-sm' : 'text-warmMuted'}`;
+        document.getElementById('support-tab-dev').className = `py-2 rounded-xl text-[11px] font-bold transition ${!m ? 'bg-parchmentCard dark:bg-nightCard text-sage dark:text-nightGold shadow-sm' : 'text-warmMuted'}`;
+      }
+      document.getElementById('open-support-btn').addEventListener('click', () => { setSupportTab('masjid'); document.getElementById('support-modal').classList.remove('hidden'); });
+      document.getElementById('close-support-btn').addEventListener('click', () => document.getElementById('support-modal').classList.add('hidden'));
+      document.getElementById('support-tab-masjid').addEventListener('click', () => setSupportTab('masjid'));
+      document.getElementById('support-tab-dev').addEventListener('click', () => setSupportTab('dev'));
+
+      document.getElementById('open-admin-btn').addEventListener('click', () => document.getElementById('admin-modal').classList.remove('hidden'));
+      document.getElementById('close-admin-btn').addEventListener('click', () => document.getElementById('admin-modal').classList.add('hidden'));
+
+      document.getElementById('adm-img-upload').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.customVillageImage = reader.result;
+          saveState();
+          renderDiorama();
+          renderSettings();
+          toast('Gambar Kampung Ramadhan diperbarui ✨');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('adm-img-reset').addEventListener('click', () => {
+        state.customVillageImage = '';
+        saveState();
+        renderDiorama();
+        renderSettings();
+        toast('Gambar dikembalikan ke bawaan.');
+      });
+      document.getElementById('adm-save-qris').addEventListener('click', () => {
+        state.qris.show = document.getElementById('adm-qris-show').checked;
+        state.qris.owner = document.getElementById('adm-qris-owner').value.trim();
+        state.qris.note = document.getElementById('adm-qris-note').value.trim();
+        state.qris.url = document.getElementById('adm-qris-url').value.trim();
+        saveState(); renderSettings(); toast('Info QRIS diperbarui');
+      });
+      document.getElementById('adm-add-act').addEventListener('click', () => {
+        const title = document.getElementById('adm-act-title').value.trim();
+        if (!title) return toast('Isi judul amalan dahulu');
+        const id = 'act_' + Date.now();
+        state.activities.push({
+          id, title, slot: document.getElementById('adm-act-slot').value, time: document.getElementById('adm-act-time').value || '05:00',
+          isPrayer: false, role: 'sunnah', icon: 'lantern',
+          desc: document.getElementById('adm-act-desc').value.trim() || 'Langkah kebaikan tambahan.',
+          ref: 'Pribadi', dalil: document.getElementById('adm-act-dalil').value.trim() || 'Niat baik yang tulus dicatat pahala.',
+          actionLabel: 'Lihat Dalil', warmNotes: ['Satu langkah kecil tambahan hari ini.']
+        });
+        getDay(state.currentDay).planned.push(id);
+        document.getElementById('adm-act-title').value = '';
+        saveState(); renderAll(); toast('Amalan baru ditambahkan');
+      });
+
+      document.getElementById('adm-copy-default-btn').addEventListener('click', () => {
+        const payload = {
+          customVillageImage: state.customVillageImage || '',
+          qris: state.qris,
+          activities: state.activities
+        };
+        const text = JSON.stringify(payload, null, 2);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          toast('Konfigurasi default disalin ke clipboard 📋');
+        } catch (err) {
+          toast('Gagal menyalin otomatis, gunakan Ekspor JSON.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'amalan-ramadhan-2027.json'; a.click(); URL.revokeObjectURL(url);
+        toast('Cadangan JSON diunduh');
+      });
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result); if (!p.activities || !p.days) throw 0;
+            state = Object.assign(createDefaultState(), p); saveState(); renderAll(); toast('Data berhasil dipulihkan');
+          } catch (err) { toast('Format JSON tidak valid'); }
+        };
+        r.readAsText(f);
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
