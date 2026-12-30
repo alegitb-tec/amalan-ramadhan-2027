@@ -318,8 +318,8 @@
           <span class="text-warmMuted text-lg">›</span>
         </button>
 
-        <!-- Admin Panel Button -->
-        <button id="open-admin-btn" type="button" class="w-full p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder flex items-center justify-between text-left hover:border-sage transition">
+        <!-- Admin Panel Button (Hidden by default; shown only with ?almashsa=1) -->
+        <button id="open-admin-btn" type="button" class="w-full p-4 rounded-3xl bg-parchmentCard dark:bg-nightCard border border-parchmentBorder dark:border-nightBorder flex items-center justify-between text-left hover:border-sage transition hidden">
           <div class="flex items-center gap-3">
             <span class="w-10 h-10 rounded-2xl bg-sage/15 dark:bg-nightSoft flex items-center justify-center text-lg">🛠️</span>
             <div>
@@ -531,6 +531,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'amalan_ramadhan_2027_cozy_v2';
+      const showAdminPanel = new URLSearchParams(window.location.search).get('almashsa') === '1';
 
       const TIME_SLOTS = [
         { key: 'subuh', label: 'Subuh & Sahur', icon: '🌅' },
@@ -641,8 +642,8 @@
           activeTab: 'tab-home',
           activeSlot: 'subuh',
           moodOverride: 'auto',
-          customVillageImage: '',
-          customLanternImage: '',
+          customVillageImage: SITE_CONFIG.defaultVillageImage,
+          customLanternImage: SITE_CONFIG.defaultLanternImage,
           icsPreset: 'warm',
           qris: {
             show: true,
@@ -662,7 +663,13 @@
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
           const base = createDefaultState();
-          return Object.assign(base, parsed, { qris: Object.assign(base.qris, parsed.qris || {}) });
+          const merged = Object.assign(base, parsed, { qris: Object.assign(base.qris, parsed.qris || {}) });
+          // Jika pengguna umum (bukan admin), selalu ikuti gambar default dari pemilik
+          if (!SITE_CONFIG.showAdminPanel) {
+            merged.customVillageImage = SITE_CONFIG.defaultVillageImage;
+            merged.customLanternImage = SITE_CONFIG.defaultLanternImage;
+          }
+          return merged;
         } catch (e) {
           return createDefaultState();
         }
@@ -769,6 +776,10 @@
 
         // Apply custom uploaded image if available, otherwise show fallback SVG
         if (state.customVillageImage) {
+          imgEl.onerror = () => {
+            imgEl.classList.add('hidden');
+            fallbackEl.classList.remove('hidden');
+          };
           imgEl.src = state.customVillageImage;
           imgEl.style.filter = mood.filter;
           imgEl.classList.remove('hidden');
@@ -1152,6 +1163,9 @@
         document.getElementById('cfg-name').value = state.name;
         document.getElementById('cfg-gender').value = state.gender;
         document.getElementById('cfg-rhythm').value = state.rhythm;
+
+        const adminBtn = document.getElementById('open-admin-btn');
+        if (adminBtn) adminBtn.classList.toggle('hidden', !showAdminPanel);
 
         document.getElementById('adm-qris-show').checked = state.qris.show;
         document.getElementById('adm-qris-owner').value = state.qris.owner;
