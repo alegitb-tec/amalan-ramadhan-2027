@@ -674,7 +674,15 @@
           tasbih: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="15" r="8" stroke="#9e5a36" stroke-width="2" stroke-dasharray="2.5 2.5"/><path d="M16 23v4M13.5 26l2.5 2 2.5-2" stroke="#c88d32" stroke-width="1.6" stroke-linecap="round"/></svg>`,
           quran: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M5 10c4-1 8 0 11 2v13c-3-2-7-3-11-2V10Z" fill="#fff8e8" stroke="#7a5330" stroke-width="1.4"/><path d="M27 10c-4-1-8 0-11 2v13c3-2 7-3 11-2V10Z" fill="#f5e6c8" stroke="#7a5330" stroke-width="1.4"/><path d="M8 14h5M8 17h5M19 14h5M19 17h5" stroke="#c2a478" stroke-width="1.2"/></svg>`,
           heart: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M16 25s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 24 14c0 6.2-8 11-8 11Z" fill="#e58c73" stroke="#8a3e2b" stroke-width="1.3"/></svg>`,
-          lantern: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none"><path d="M16 5v3" stroke="#5c4228" stroke-width="1.8"/><rect x="11" y="8" width="10" height="3" rx="1" fill="#3f6d52"/><rect x="10" y="11" width="12" height="12" rx="3" fill="#f4c55b" stroke="#8a5a14" stroke-width="1.3"/><rect x="13" y="14" width="6" height="6" rx="1.5" fill="#fff5cc"/><rect x="11" y="23" width="10" height="3" rx="1" fill="#3f6d52"/></svg>`
+          lantern: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+            <path d="M16 2.5v3.5" stroke="#8a5a14" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="16" cy="5.5" r="1.4" fill="#d8962e"/>
+            <path d="M11 10.5c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5H11Z" fill="#3f6d52" stroke="#2f543e" stroke-width="1.1"/>
+            <path d="M10.5 11.5h11l1.8 6.5c.3 1.2-.2 2.4-1.2 3.1L20 22.8H12l-2.1-1.7c-1-.7-1.5-1.9-1.2-3.1l1.8-6.5Z" fill="#f4c55b" stroke="#8a5a14" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M13.5 11.5l-.8 11.3M18.5 11.5l.8 11.3" stroke="#8a5a14" stroke-width="1" opacity="0.65"/>
+            <ellipse cx="16" cy="17" rx="3" ry="4" fill="#fff7d6" opacity="0.9"/>
+            <path d="M11.5 23h9l1 2.2c.2.5-.2 1-.7 1H11.2c-.5 0-.9-.5-.7-1l1-2.2Z" fill="#3f6d52" stroke="#2f543e" stroke-width="1.1"/>
+          </svg>`
         };
         return icons[name] || icons.lantern;
       }
@@ -790,12 +798,34 @@
           const isLit = !dayObj.uzur && i <= Math.max(1, doneCount);
           const isRest = dayObj.uzur && i === 1;
           const badge = document.createElement('div');
-          badge.className = `flex flex-col items-center ${isLit || isRest ? 'lantern-lit' : 'opacity-70'}`;
+          badge.className = `flex flex-col items-center ${isLit || isRest ? 'lantern-lit float-soft' : 'opacity-75'}`;
+          badge.style.animationDelay = `${i * 0.25}s`;
+
+          const bodyColor = isRest ? '#7dd3fc' : (isLit ? '#f4c55b' : '#e5d8c0');
+          const glowColor = isRest ? '#e0f2fe' : (isLit ? '#fff7d6' : '#f7f1e3');
+          const strokeColor = isRest ? '#0369a1' : (isLit ? '#92400e' : '#7a5f46');
+          const capColor = isRest ? '#0284c7' : (isLit ? '#3f6d52' : '#6e5844');
+
           badge.innerHTML = `
-            <span class="w-[1px] h-2 bg-amber-900/60"></span>
-            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold border shadow-sm ${isRest ? 'bg-sky-200 border-sky-400 text-sky-900' : (isLit ? 'bg-amber-300 border-amber-600 text-amber-950' : 'bg-parchmentCard/80 border-parchmentBorder text-warmMuted')}">
-              H-${i}
-            </span>`;
+            <svg class="w-8 h-12 drop-shadow-sm" viewBox="0 0 32 48" fill="none">
+              <!-- Tali gantung -->
+              <line x1="16" y1="0" x2="16" y2="10" stroke="#78350f" stroke-width="1.3" opacity="0.8"/>
+              <circle cx="16" cy="10" r="1.6" fill="${isLit ? '#f59e0b' : '#a8a29e'}"/>
+              <!-- Kubah atas lentera -->
+              <path d="M10.5 16.5C10.5 13 13 11 16 11C19 11 21.5 13 21.5 16.5H10.5Z" fill="${capColor}" stroke="${strokeColor}" stroke-width="1.1"/>
+              <!-- Badan kaca fanus -->
+              <path d="M10 17H22L24.2 25.5C24.6 27 23.9 28.6 22.6 29.4L20.2 31H11.8L9.4 29.4C8.1 28.6 7.4 27 7.8 25.5L10 17Z" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="1.2" stroke-linejoin="round"/>
+              <!-- Cahaya inti -->
+              <ellipse cx="16" cy="24" rx="4.2" ry="5.5" fill="${glowColor}" opacity="0.92"/>
+              <!-- Rangka besi lentera -->
+              <path d="M13 17L12 31M19 17L20 31" stroke="${strokeColor}" stroke-width="0.9" opacity="0.55"/>
+              <!-- Label H-1 s.d. H-5 di dalam cahaya lentera -->
+              <text x="16" y="26.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="${strokeColor}">H-${i}</text>
+              <!-- Dasar & rumbai bawah lentera -->
+              <path d="M11 31.5H21L22 34C22.2 34.6 21.8 35.2 21.1 35.2H10.9C10.2 35.2 9.8 34.6 10 34L11 31.5Z" fill="${capColor}" stroke="${strokeColor}" stroke-width="1.1"/>
+              <path d="M16 35.2V39.5" stroke="${strokeColor}" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="16" cy="40.5" r="1.5" fill="${bodyColor}" stroke="${strokeColor}" stroke-width="0.9"/>
+            </svg>`;
           strip.appendChild(badge);
         }
 
